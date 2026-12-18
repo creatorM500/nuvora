@@ -1,0 +1,29 @@
+services:
+  - type: web
+    name: nuvora
+    runtime: node
+    plan: free
+    buildCommand: echo "No hay dependencias npm que instalar"
+    startCommand: node server.js
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: DEMO_MODE
+        value: "0"
+      - key: PORT
+        generateValue: true
+      - key: HOST
+        value: 0.0.0.0
+      - key: ADMIN_EMAIL
+        value: admin@nuvora.shop
+      - key: ADMIN_PASSWORD
+        generateValue: true
+      - key: PUBLIC_URL
+        fromService:
+          type: web
+          name: nuvora
+          property: host
+    disk:
+      name: nuvora-data
+      mountPath: /opt/render/project/src/data
+      sizeGB: 1

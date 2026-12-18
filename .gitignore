@@ -1,0 +1,5 @@
+node_modules/
+data/
+public/img/products/upload-*
+*.log
+.DS_Store
