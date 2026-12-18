@@ -23,7 +23,12 @@ services:
           type: web
           name: nuvora
           property: host
-    disk:
-      name: nuvora-data
-      mountPath: /opt/render/project/src/data
-      sizeGB: 1
+# Nota: el plan gratuito de Render no admite discos persistentes.
+# La base de datos SQLite se crea al arrancar con el catálogo de ejemplo
+# y se pierde si el servicio se reinicia o duerme. Para producción seria:
+# actualiza a un plan de pago (plan: starter) y descomenta el bloque disk:
+#
+#    disk:
+#      name: nuvora-data
+#      mountPath: /opt/render/project/src/data
+#      sizeGB: 1
